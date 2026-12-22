@@ -1,0 +1,28 @@
+name: JudgeLens
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test
+      - run: node cli.js verify
+      - run: node browser-check.js
+      - name: Check published suite
+        run: |
+          node cli.js check data/published.json > audit.md || { cat audit.md >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          cat audit.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: judge-evidence
+          path: |
+            audit.md
+            data/benchmark.json

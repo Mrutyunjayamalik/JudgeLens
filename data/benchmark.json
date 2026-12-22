@@ -1,0 +1,1228 @@
+[
+  {
+    "id": 0,
+    "title": "Peak index",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 1,
+    "added": [
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 1,
+    "title": "Valley index",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 1,
+    "added": [
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Signed balance",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        1,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Signal spread",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Loses the sign",
+      "Uses a zero sentinel"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Absolute load",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        1,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Adds one to the result"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Unique signals",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Loses the sign",
+      "Uses a zero sentinel"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Duplicate budget",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 0,
+    "strictFailures": 0,
+    "added": [],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Solo values",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 0,
+    "strictFailures": 0,
+    "added": [],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Zero islands",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        -1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Uses a zero sentinel"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Positive votes",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Drops repeated values",
+      "Loses the sign",
+      "Adds one to the result"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Negative votes",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        -1,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Adds one to the result"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Even seats",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 0,
+    "strictFailures": 0,
+    "added": [],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Uses a zero sentinel"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Odd seats",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        1,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Adds one to the result"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Energy",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        1,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Adds one to the result"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Chain product",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        -1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Lower middle",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        -1
+      ],
+      [
+        -1
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Upper middle",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        -1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "First echo",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Mirror check",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Strict ascent",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        -1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Safe descent",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Step changes",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Uphill steps",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Downhill steps",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Path distance",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Sorts before solving"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Largest jump",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        0,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Sorts before solving"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Net movement",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "End gap",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Sorts before solving"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Alternating charge",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Weighted queue",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        1,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Prefix high",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Reserve needed",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        -1
+      ],
+      [
+        -1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Best streak",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Best trade",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Worst drop",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Inversions",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Twin pairs",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 0,
+    "strictFailures": 0,
+    "added": [],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Cancelling pairs",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Zero windows",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Sorts before solving"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Frequency peak",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 0,
+    "strictFailures": 0,
+    "added": [],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Longest plateau",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Sorts before solving"
+    ]
+  },
+  {
+    "id": 41,
+    "title": "Zero locator",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        -1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Last deficit",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        -1,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Maximum copies",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Minimum copies",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 1,
+    "strictFailures": 0,
+    "added": [
+      [
+        1,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Loses the sign"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "Missing ticket",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 3,
+    "strictFailures": 0,
+    "added": [
+      [
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Loses the sign",
+      "Uses a zero sentinel"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Circular turns",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "Sign flips",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 4,
+    "strictFailures": 0,
+    "added": [
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        0,
+        1,
+        -1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Sorts before solving"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Interior peaks",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Sorts before solving"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Balance point",
+    "inputs": 780,
+    "mutants": 4,
+    "escaped": 2,
+    "strictFailures": 0,
+    "added": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "after": 0,
+    "afterStrict": 0,
+    "operators": [
+      "Skips the last entry",
+      "Clamps negatives to zero",
+      "Drops repeated values",
+      "Reverses the input"
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "statement": "Return any zero-based index of a maximum value. Ties allow any matching index.",
+  "checker": "contract",
+  "tests": [
+    [
+      1,
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ]
+}
