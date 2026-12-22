@@ -129,3 +129,4 @@ h1,.project{font-size:27px}.actions{flex-wrap:wrap}.pagehead .actions button{fle
 }
 @media(prefers-reduced-motion:no-preference){.card,.hero{animation:appear .2s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(2px)}}}
 [hidden]{display:none!important}.tabs{overflow-y:hidden}.tabs .on:after{bottom:0}.tabs button{flex-shrink:0}.project{white-space:normal;text-align:left;overflow-wrap:anywhere}.pagehead>div:first-child{min-width:0;overflow-wrap:anywhere}.find span{overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1020px){nav button svg,.top .local{display:none}nav{gap:12px}#export{margin-left:auto}}@media(max-width:430px){nav{gap:5px}nav button{font-size:11px}}

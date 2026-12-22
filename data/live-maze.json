@@ -1,0 +1,48 @@
+{
+  "task": "maze",
+  "result": {
+    "analysis": "1. Single-column upward path catches swapped dimensions and incorrect U reconstruction. Expected length 3.\n2. Forced detour initially moves away from B, exposing greedy searches and incorrect shortest-path reconstruction. Expected length 6.\n3. Disconnected regions with B adjacent to A in flattened memory catch row-boundary wraparound and incomplete reachability checks. Expected NO.",
+    "inputs": [
+      "4 1\nB\n.\n.\nA",
+      "3 3\nA#B\n.#.\n...",
+      "2 3\n##A\nB##"
+    ]
+  },
+  "checked": {
+    "task": "maze",
+    "program": "examples/maze.py",
+    "passed": 3,
+    "rows": [
+      {
+        "number": 1,
+        "status": "Accepted",
+        "ms": 108,
+        "alternative": false,
+        "input": "4 1\nB\n.\n.\nA\n",
+        "size": 12,
+        "expected": "YES 3 (any shortest path)",
+        "actual": "YES\r\n3\r\nUUU\r\n"
+      },
+      {
+        "number": 2,
+        "status": "Accepted",
+        "ms": 95,
+        "alternative": false,
+        "input": "3 3\nA#B\n.#.\n...\n",
+        "size": 16,
+        "expected": "YES 6 (any shortest path)",
+        "actual": "YES\r\n6\r\nDDRRUU\r\n"
+      },
+      {
+        "number": 3,
+        "status": "Accepted",
+        "ms": 84,
+        "alternative": false,
+        "input": "2 3\n##A\nB##\n",
+        "size": 12,
+        "expected": "NO",
+        "actual": "NO\r\n"
+      }
+    ]
+  }
+}

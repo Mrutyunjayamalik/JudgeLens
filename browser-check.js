@@ -34,7 +34,7 @@ async function evaluate(expression){
   return x.result.value
 }
 async function until(expr){
-  for(let i=0;i<120;i++){if(await evaluate(expr))return;await sleep(50)}
+  for(let i=0;i<600;i++){if(await evaluate(expr))return;await sleep(50)}
   throw Error('Timed out: '+expr+' '+await evaluate('document.body.innerText.slice(-400)'))
 }
 async function click(id){
@@ -48,9 +48,31 @@ async function shot(name){
   const result=await send('Page.captureScreenshot',{format:'png'})
   fs.writeFileSync(name+'.png',Buffer.from(result.data,'base64'))
 }
+let lab
+async function labCheck(){
+  lab=spawn(process.execPath,['arena/server.js'],{env:{...process.env,JUDGELENS_PORT:'14971'},stdio:['ignore','pipe','inherit']})
+  await new Promise(resolve=>lab.stdout.once('data',resolve))
+  await send('Page.navigate',{url:'http://127.0.0.1:14971/'})
+  await sleep(500)
+  await until("document.querySelector('#task')?.value==='pair'")
+  await evaluate("document.querySelector('#program').value='examples/PairBug.cpp';document.querySelector('#run').click()")
+  await until('!working')
+  assert.equal(await evaluate('result?.rows[1].status'),'Wrong answer',await evaluate('document.body.innerText.slice(-350)'))
+  await shot('contest')
+  await evaluate("document.querySelector('#task').value='maze';select();document.querySelector('#run').click()")
+  await until('!working')
+  assert.equal(await evaluate('result?.passed'),5)
+  await evaluate("document.querySelector('#ai').click()")
+  await evaluate("document.querySelector('#cancel').click()")
+  await size(390,844)
+  await shot('lab-mobile')
+  assert.ok(await evaluate('document.documentElement.scrollWidth<=390'))
+  console.log('PASS · Contest lab C++ failure, Python run and narrow screen')
+}
 async function run(){
   await start()
   await size(1440,950)
+  if(process.argv.includes('--lab'))return labCheck()
   await send('Page.navigate',{url:pathToFileURL(path.resolve(process.argv.includes('--bundle')?'JudgeLens.html':'index.html')).href})
   await sleep(350)
   await until('document.querySelector(".hero")!==null')
@@ -88,9 +110,11 @@ async function run(){
 }
 const guard=setTimeout(()=>{proc.kill();process.exit(1)},45000)
 run().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
+  if(lab)lab.kill()
   if(ws?.readyState===1){ws.send(JSON.stringify({id:++seq,method:'Browser.close'}));await sleep(300);ws.close()}
   if(proc.exitCode===null)proc.kill()
   clearTimeout(guard)
 })
+
 
 

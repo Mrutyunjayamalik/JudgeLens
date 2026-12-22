@@ -92,7 +92,7 @@ function workspace(){
 }
 function render(){
   document.getElementById('toast').textContent=''
-  $('nav').innerHTML=['Workspace','Benchmark','Guide'].map((n,i)=>btn('page'+i,n,['scan','chart','book'][i],i===page?'on':'')).join('')
+  $('nav').innerHTML=['Workspace','Benchmark','Guide','Contest lab'].map((n,i)=>btn('page'+i,n,['scan','chart','book'][i],i===page?'on':'')).join('')
   $('export').innerHTML=icon('download')+'Export'
   $('main').innerHTML=[workspace,benchmarkView,guide][page]()
 }
@@ -184,7 +184,10 @@ async function preview(){
 let busy=false
 async function action(id){
   const n=Number(id.match(/\d+$/)?.[0])
-  if(id.startsWith('page')){page=n;render();return}
+  if(id==='page3'){
+  modal('Contest lab','<div class="stack"><h3>C++17 · Java · Python 3</h3><p>Start the local compiler service from the extracted project using Start-JudgeLens.cmd or run node arena/server.js. Only run trusted local programs.</p><a href="http://127.0.0.1:4179/" target="_blank" rel="noopener">Open Contest lab ↗</a></div>');return
+ }
+ if(id.startsWith('page')){page=n;render();return}
   if(id.startsWith('tab')){tab=n;render();return}
   if(id.startsWith('pick')&&id!=='picker')return update(engine.defaults(n),{replace:true})
   if(id.startsWith('inspect'))return update({...engine.audit(engine.defaults(n)).repair,expanded:true},{replace:true})
@@ -256,5 +259,6 @@ $('file').onchange=async e=>{
   }catch(e){fail(e)}finally{busy=false}
 }
 render()
+
 
 

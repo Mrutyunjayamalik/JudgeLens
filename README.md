@@ -1,5 +1,11 @@
 # JudgeLens
 
+## Contest lab · C++17, Java, Python and live Codex
+
+Extract the complete release and start **Start-JudgeLens.cmd** on Windows with Node.js 24. On other systems run **node build.js** followed by **node arena/server.js** and open http://127.0.0.1:4179/. See [Contest lab setup and examples](docs/CONTEST.md) for compilers, custom problems, four public contest formats and AI-generated edge cases. Run only trusted local programs. The standalone HTML covers the array workbench only.
+
+## Array workbench
+
 **Who tests the judge?** Find a faulty solution that a coding exercise accepts, then show a valid answer the same judge rejects. Review the smallest counterexample, repair the suite and measure whether the fix travels to fresh faults.
 
 ## Start in 30 seconds
@@ -61,7 +67,7 @@ node cli.js audit proposed.json
 
 The adapter requests structured suggestions in an ephemeral read-only session and validates up to eight new inputs. It never installs a model-generated checker or executes code from the response. Inspect suggestions before merging. The score printed by review.js uses six faults, including the two reserved operators. The ordinary audit uses four unless expanded is true.
 
-## Limits and trust
+## Array workbench limits and trust
 
 - Inputs are arrays of 1–4 integers in [−2, 2]. All solvers must return a safe integer. Two matching programs can share a misunderstanding.
 - Custom JavaScript runs in a worker with a three-second deadline. **Use only your own trusted code.** A worker is not a secure execution service. Resource exhaustion and dishonest programs are outside scope. No private code belongs in public reports.
@@ -70,3 +76,4 @@ The adapter requests structured suggestions in an ephemeral read-only session an
 - Tests apply to submitted examples and the finite search domain. Passing cannot establish general correctness, hidden platform behavior or fairness across real contests.
 
 See [evidence](EVIDENCE.md), [feedback protocol](docs/PILOT.md) and [the demo script](docs/make_demo.py).
+

@@ -23,14 +23,15 @@ function assess(config,suggestion){
   }
   return {analysis:suggestion.analysis,before:score(c),after:score(proposed),suite:proposed}
 }
-function ask(config){
+function ask(config){return invoke(request(config),'review-schema.json')}
+function invoke(prompt,schema){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'judgelens-'))
   const output=path.join(dir,'result.json')
   try{
     const child=spawnSync(process.env.CODEX_BIN||'codex',[
       'exec','--ephemeral','--sandbox','read-only','--skip-git-repo-check',
-      '--output-schema',path.resolve(__dirname,'review-schema.json'),'--output-last-message',output,'-'
-    ],{cwd:dir,input:request(config),encoding:'utf8',timeout:120000,windowsHide:true})
+      '--output-schema',path.resolve(__dirname,schema),'--output-last-message',output,'-'
+    ],{cwd:dir,input:prompt,encoding:'utf8',timeout:120000,windowsHide:true})
     if(child.error)throw child.error
     if(child.status!==0)throw Error('Codex review failed. Check CLI login, network access and model availability.')
     return JSON.parse(fs.readFileSync(output,'utf8'))
@@ -48,4 +49,5 @@ if(require.main===module){
   console.error(JSON.stringify({analysis:result.analysis,before:result.before,after:result.after},null,2))
   console.log(JSON.stringify(result.suite,null,2))
 }
-module.exports={request,assess}
+module.exports={request,assess,invoke}
+

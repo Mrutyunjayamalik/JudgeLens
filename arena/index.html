@@ -1,0 +1,27 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="session" content="__TOKEN__"><title>Contest Lab · JudgeLens</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab.css"></head>
+<body><header><div class="wrap top"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#6448ee" stroke-width="3.5" stroke-linecap="round"><path d="M5 13V6h7M24 6h7v7M5 23v7h7M24 30h7v-7"/><circle cx="17" cy="17" r="6.5"/><path d="M22 22l4 4"/></svg>JudgeLens</div>
+<nav><button class="on">Contest lab</button><a href="/legacy" target="_blank">Array audits ↗</a></nav>
+<span class="local"><i></i> Local runner</span><button class="btn" id="export" disabled>↓ Report</button></div></header>
+<main class="wrap"><div class="spread pagehead"><div><h1>Contest lab</h1><p class="lead">Compile a solution. Challenge it with real inputs. Inspect every verdict.</p></div>
+<div class="actions"><button class="btn" id="ai">✧ Ask Codex</button><button class="btn primary" id="run">▷ Run suite</button></div></div>
+<section class="hero labhero"><div><div class="eyebrow" id="topic">Problem</div><h2 id="title">Loading…</h2><p id="statement"></p><a id="link" target="_blank" rel="noopener noreferrer">Read original problem ↗</a></div>
+<div class="totals"><b id="score">—</b><span id="scorelabel">Tests passed</span></div></section>
+<div class="grid"><div class="stack">
+<section class="card"><div class="cardhead"><h2>Run settings</h2><button class="link" id="refresh">Refresh files</button></div>
+<div class="pad settings">
+<label for="task">Problem</label><select id="task"></select>
+<label for="program">Candidate program</label><select id="program"></select>
+<div hidden id="custom"><label for="brief">Problem and constraints for AI review</label><textarea id="brief" rows="5" maxlength="5000" placeholder="Paste the task, input format and bounds."></textarea><label for="reference">Trusted reference program</label><select id="reference"></select></div>
+<label id="full"><input type="checkbox" id="stress"> Include maximum-size case</label>
+<p class="small">Add your own .cpp, .java or .py file to <code>programs/</code>, then refresh files. Only run trusted code. Programs run on your computer without isolation.</p>
+<details><summary>How the runner works</summary><p>Each program reads standard input and writes standard output. Use one Java class matching the filename. C++ uses C++17. Each case has 5 seconds and 8 MiB of output. Time includes process startup. No memory sandbox. Reports truncate long fields to 500 characters.</p></details></div></section>
+<section class="card"><div class="cardhead"><h2>Standard input</h2><button id="add" class="link">+ Add case</button></div><div class="pad"><textarea id="stdin" rows="4" aria-label="One case" placeholder="Paste one complete input"></textarea><div class="spread"><button class="link" id="upload">Load .in or .txt</button><button class="link" id="clear">Clear cases</button></div><input hidden type="file" accept=".txt,.in" id="file" multiple></div></section>
+</div><section class="card"><div class="cardhead"><h2 id="results">Test cases</h2><button class="link" id="reset">Restore defaults</button></div>
+<div class="pad" id="feedback" aria-live="polite"></div><div class="pad" id="proposal" hidden></div><div id="rows"></div>
+</section></div></main>
+<dialog id="confirm"><div class="pad stack"><h2>Generate edge cases with Codex</h2><p>This sends the exercise description and the first 500 characters of each test to your signed-in Codex provider. It uses plan quota. No source files are included in the prompt. Use public data only.</p><div class="actions"><button class="btn" id="cancel">Cancel</button><button class="btn primary" id="send">Generate tests</button></div></div></dialog>
+<script src="/lab.js"></script></body></html>
+
