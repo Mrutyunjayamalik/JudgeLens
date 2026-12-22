@@ -43,7 +43,17 @@ function createEngine(catalog){
     }
     return [n]
   }
-  function audit(config,custom){
+  const holdout=[
+    ['Treats 1 as 0',(a,solve)=>solve(a.map(x=>x===1?0:x))],
+    ['Truncates to two entries',(a,solve)=>solve(a.slice(0,2))],
+    ['Swaps first and last',(a,solve)=>{const x=a[0];a[0]=a.at(-1);a[a.length-1]=x;return solve(a)}],
+    ['Clips to unit range',(a,solve)=>solve(a.map(Math.sign))],
+    ['Duplicates the first entry',(a,solve)=>solve([a[0],...a])],
+    ['Returns zero for pairs',(a,solve)=>a.length===2?0:solve(a)],
+    ['Returns one for triples',(a,solve)=>a.length===3?1:solve(a)],
+    ['Returns -1 for pairs',(a,solve)=>a.length===2?-1:solve(a)]
+  ]
+  function audit(config,custom,extra=false){
     const c=validate(config)
     const [title,text,ref,alt,rule]=custom||catalog[c.id]
     const run=(f,a)=>{
@@ -61,7 +71,9 @@ function createEngine(catalog){
     const accept=(r,n)=>c.checker==='exact'?n===r.expected:r.valid.includes(n)
     const candidates=[]
     const seen=new Set()
-    for(const [name,f] of (custom?custom[5]:mutations)){
+    const pool=custom?custom[5]:extra?mutations.concat(holdout):mutations
+    for(const [name,f] of pool){
+      if(extra&&candidates.length===4&&mutations.some(m=>m[0]===name))continue
       const results=rows.map(r=>run(a=>f(a,b=>run(ref,b)),r.a))
       const signature=key(results)
       const bad=rows.findIndex((r,i)=>!r.valid.includes(results[i]))
@@ -75,7 +87,7 @@ function createEngine(catalog){
         detected:failed>=0,covered:covered.length,misses:misses.length,
         example:witness<0?null:{...rows[witness],actual:results[witness]},
         rejected:failed<0?null:{...rows[failed],actual:results[failed]}})
-      if(!custom&&candidates.length===4)break
+      if(!custom&&candidates.length===(extra?6:4))break
     }
     const strict=rows.filter(r=>r.valid.some(x=>!accept(r,x)))
     const first=strict.find(r=>r.tested)||strict[0]
@@ -97,6 +109,16 @@ function createEngine(catalog){
       falseRejects:strict.filter(r=>r.tested).length,fixes,repair,
       reference:String(ref),alternative:String(alt)}
   }
-  return {domain,defaults,validate,audit}
+  function measure(id){
+    const a=audit(defaults(id)), b=audit(a.repair)
+    const fresh=c=>audit(c,null,true).candidates.slice(4)
+    const before=fresh(a.config),after=fresh(a.repair)
+    if(before.length!==2)throw Error('Incomplete validation pool')
+    return {id,title:a.title,inputs:a.checked,mutants:a.total,escaped:a.escaped,strictFailures:a.falseRejects,
+      added:a.fixes,after:b.escaped,afterStrict:b.strict,operators:a.candidates.map(m=>m.name),
+      unseen:before.map(m=>m.name),unseenEscaped:before.filter(m=>m.escaped).length,unseenAfter:after.filter(m=>m.escaped).length}
+  }
+  return {domain,defaults,validate,audit,measure}
 }
 if(typeof module!=='undefined')module.exports=createEngine(require('./catalog'))
+

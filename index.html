@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'none'; img-src data: 'self'; base-uri 'none'; form-action 'none'">
+<title>JudgeLens · Coding judge audits</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="wrap top">
+<button class="brand" data-act="home" aria-label="JudgeLens home"><svg width="35" height="35" viewBox="0 0 36 36" fill="none"><path d="M5 13V6h7M24 6h7v7M5 23v7h7M24 30h7v-7" stroke="#6448ee" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="6.5" stroke="#6448ee" stroke-width="3.3"/><path d="m22 22 4 4" stroke="#6448ee" stroke-width="3.5" stroke-linecap="round"/></svg>JudgeLens</button>
+<nav id="nav"></nav><span class="local"><i></i> Local session</span><button class="btn" id="export" data-act="export">Export</button>
+</div></header>
+<main class="wrap" id="main"></main>
+<dialog id="dialog"></dialog><div role="status" id="toast"></div>
+<input hidden type="file" accept=".json,application/json" id="file">
+<script src="./catalog.js"></script><script src="./engine.js"></script><script src="./app.js"></script>
+</body></html>

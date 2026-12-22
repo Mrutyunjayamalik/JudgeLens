@@ -1,0 +1,90 @@
+// Headless browser acceptance tests against the same file users open.
+const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process')
+const {pathToFileURL}=require('node:url'),assert=require('node:assert/strict')
+const sleep=ms=>new Promise(r=>setTimeout(r,ms))
+const browser=process.env.BROWSER_BIN||(process.platform==='win32'?'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe':'google-chrome')
+const profile=path.resolve('.browser',String(process.pid)+'-'+Date.now())
+const proc=spawn(browser,['--headless','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'})
+const capture=process.argv.includes('--capture')
+let ws,seq=0
+const requests=new Map()
+async function start(){
+  const portFile=path.join(profile,'DevToolsActivePort')
+  for(let i=0;i<150&&!fs.existsSync(portFile);i++)await sleep(100)
+  const port=fs.readFileSync(portFile,'utf8').split('\n')[0].trim()
+  const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json()
+  ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl)
+  await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject})
+  ws.onmessage=({data})=>{
+    const m=JSON.parse(data)
+    if(m.id&&requests.has(m.id)){requests.get(m.id)(m);requests.delete(m.id)}
+  }
+}
+async function send(method,params={}){
+  const id=++seq
+  const p=new Promise(r=>requests.set(id,r))
+  ws.send(JSON.stringify({method,params,id}))
+  const m=await p
+  if(m.error)throw Error(m.error.message)
+  return m.result
+}
+async function evaluate(expression){
+  const x=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})
+  if(x.exceptionDetails)throw Error(x.exceptionDetails.exception?.description||x.exceptionDetails.text)
+  return x.result.value
+}
+async function until(expr){
+  for(let i=0;i<120;i++){if(await evaluate(expr))return;await sleep(50)}
+  throw Error('Timed out: '+expr+' '+await evaluate('document.body.innerText.slice(-400)'))
+}
+async function click(id){
+  await evaluate('document.querySelector(\'[data-act="'+id+'"]\').click()')
+  await until('!busy')
+}
+const size=(width,height)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false})
+async function shot(name){
+  if(!capture)return
+  await sleep(350)
+  const result=await send('Page.captureScreenshot',{format:'png'})
+  fs.writeFileSync(name+'.png',Buffer.from(result.data,'base64'))
+}
+async function run(){
+  await start()
+  await size(1440,950)
+  await send('Page.navigate',{url:pathToFileURL(path.resolve('index.html')).href})
+  await sleep(350)
+  await until('document.querySelector(".hero")!==null')
+  assert.equal(await evaluate('issues().length'),4)
+  await shot('workspace')
+  await click('issue3');await shot('tie')
+  await click('repair');await shot('preview')
+  await click('confirm');await until('audit.escaped===0 && audit.strict===0')
+  await shot('repaired')
+  await click('reset');await click('single');assert.equal(await evaluate('audit.tests.length'),5)
+  await click('tab1');await click('remove0')
+  assert.equal(await evaluate('audit.tests.length'),4)
+  await click('tab3');await evaluate("document.querySelector('#statement').value='Return first one-based index'")
+  await click('apply');assert.ok(await evaluate('audit.notes.length>=3'))
+  await click('reset');await click('tab2');await shot('solutions')
+  await click('studio');await shot('studio')
+  await evaluate("document.querySelector('#alt').value='a=>99'")
+  await click('execute');await until('document.querySelector("#error").textContent.includes("disagreement")')
+  assert.equal(await evaluate('custom'),null)
+  await evaluate("document.querySelector('#alt').value='a=>a.lastIndexOf(Math.max(...a))'")
+  await click('execute');await until('custom!==null')
+  await click('picker');await click('pick2');assert.equal(await evaluate('audit.title'),'Signed balance')
+  await click('page1');await until('bench?.length===50');await shot('benchmark')
+  await click('pick0');await size(390,844)
+  await shot('mobile')
+  for(let i=0;i<4;i++){
+    await click('tab'+i)
+    assert.ok(await evaluate('document.documentElement.scrollWidth<=390'),'mobile overflow '+i)
+  }
+  console.log('PASS · file launch, repair, edits, JS worker, rollback, catalog, benchmark and mobile width')
+}
+const guard=setTimeout(()=>{proc.kill();process.exit(1)},45000)
+run().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
+  if(ws?.readyState===1){ws.send(JSON.stringify({id:++seq,method:'Browser.close'}));await sleep(300);ws.close()}
+  if(proc.exitCode===null)proc.kill()
+  clearTimeout(guard)
+})

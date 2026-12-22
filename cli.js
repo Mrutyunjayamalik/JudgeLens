@@ -2,11 +2,7 @@ const fs=require('node:fs')
 const engine=require('./engine')
 const catalog=require('./catalog')
 function benchmark(){
-  return catalog.map((p,id)=>{
-    const a=engine.audit(engine.defaults(id)), b=engine.audit(a.repair)
-    return {id,title:p[0],inputs:a.checked,mutants:a.total,escaped:a.escaped,strictFailures:a.falseRejects,
-      added:a.fixes,after:b.escaped,afterStrict:b.strict,operators:a.candidates.map(m=>m.name)}
-  })
+  return catalog.map((p,id)=>engine.measure(id))
 }
 function markdown(a){
   const lines=['## JudgeLens · '+a.title,'',a.checked+' inputs · '+a.tests.length+' tests · '+a.killed+'/'+a.total+' seeded defects rejected',
@@ -25,7 +21,7 @@ if(require.main===module){
     if(cmd==='benchmark')fs.writeFileSync('data/benchmark.json',data)
     else if(fs.readFileSync('data/benchmark.json','utf8').replace(/\r/g,'')!==data)throw Error('Benchmark drift')
     const sum=k=>rows.reduce((n,r)=>n+r[k],0)
-    console.log({tasks:rows.length,inputs:sum('inputs'),mutants:sum('mutants'),escaped:sum('escaped'),added:rows.reduce((s,r)=>s+r.added.length,0),strictFailures:sum('strictFailures'),after:sum('after')})
+    console.log({tasks:rows.length,inputs:sum('inputs'),mutants:sum('mutants'),escaped:sum('escaped'),added:rows.reduce((s,r)=>s+r.added.length,0),strictFailures:sum('strictFailures'),after:sum('after'),holdoutEscapes:sum('unseenEscaped'),holdoutAfter:sum('unseenAfter')})
     if(rows.some(x=>x.after||x.afterStrict||x.mutants!==4))process.exitCode=1
   }else if(['audit','check','repair'].includes(cmd)&&path){
     const a=engine.audit(JSON.parse(fs.readFileSync(path,'utf8').replace(/^\uFEFF/,'')))
@@ -38,3 +34,4 @@ if(require.main===module){
   }
 }
 module.exports={benchmark,markdown}
+
