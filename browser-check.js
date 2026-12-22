@@ -51,16 +51,17 @@ async function shot(name){
 async function run(){
   await start()
   await size(1440,950)
-  await send('Page.navigate',{url:pathToFileURL(path.resolve('index.html')).href})
+  await send('Page.navigate',{url:pathToFileURL(path.resolve(process.argv.includes('--bundle')?'JudgeLens.html':'index.html')).href})
   await sleep(350)
   await until('document.querySelector(".hero")!==null')
   assert.equal(await evaluate('issues().length'),4)
   await shot('workspace')
+  await click('issue1');await shot('negative')
   await click('issue3');await shot('tie')
   await click('repair');await shot('preview')
   await click('confirm');await until('audit.escaped===0 && audit.strict===0')
   await shot('repaired')
-  await click('reset');await click('single');assert.equal(await evaluate('audit.tests.length'),5)
+  await click('reset');await click('single');await shot('one');assert.equal(await evaluate('audit.tests.length'),5)
   await click('tab1');await click('remove0')
   assert.equal(await evaluate('audit.tests.length'),4)
   await click('tab3');await evaluate("document.querySelector('#statement').value='Return first one-based index'")
@@ -74,7 +75,10 @@ async function run(){
   await click('execute');await until('custom!==null')
   await click('picker');await click('pick2');assert.equal(await evaluate('audit.title'),'Signed balance')
   await click('page1');await until('bench?.length===50');await shot('benchmark')
-  await click('pick0');await size(390,844)
+  await click('inspect6');assert.equal(await evaluate('audit.escaped'),1);await shot('holdout')
+  await click('repair');await click('confirm');assert.equal(await evaluate('audit.escaped'),0)
+  await click('picker');await click('pick0');await click('tab1');await shot('suite')
+  await click('tab0');await size(390,844)
   await shot('mobile')
   for(let i=0;i<4;i++){
     await click('tab'+i)
@@ -88,3 +92,5 @@ run().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
   if(proc.exitCode===null)proc.kill()
   clearTimeout(guard)
 })
+
+

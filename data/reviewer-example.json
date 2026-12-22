@@ -1,0 +1,4 @@
+{
+  "analysis": "Check a late maximum, a negative prefix, and a duplicate prefix before a new record. Include a singleton to exercise the smallest size. A strict equality checker also needs a separate tie fix.",
+  "inputs": [[0,1],[-1,0],[0,0,1],[0]]
+}

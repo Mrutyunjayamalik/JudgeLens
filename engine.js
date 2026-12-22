@@ -34,7 +34,7 @@ function createEngine(catalog){
       throw Error('Expected an exercise ID, statement, checker and up to 780 tests.')
     if(c.tests.some(a=>!allowed.has(key(a))))throw Error('Use arrays of 1–4 integers from −2 to 2.')
     if(new Set(c.tests.map(key)).size!==c.tests.length)throw Error('Duplicate input. Keep each test once.')
-    return {id:c.id,statement:c.statement,checker:c.checker,tests:c.tests}
+    return {id:c.id,statement:c.statement,checker:c.checker,tests:c.tests,...(c.expanded===true?{expanded:true}:{})}
   }
   function outputs(rule,a,n){
     if(rule==='max'||rule==='min'){
@@ -55,6 +55,7 @@ function createEngine(catalog){
   ]
   function audit(config,custom,extra=false){
     const c=validate(config)
+    extra=extra||(!custom&&c.expanded===true)
     const [title,text,ref,alt,rule]=custom||catalog[c.id]
     const run=(f,a)=>{
       const value=f([...a])
@@ -121,4 +122,5 @@ function createEngine(catalog){
   return {domain,defaults,validate,audit,measure}
 }
 if(typeof module!=='undefined')module.exports=createEngine(require('./catalog'))
+
 

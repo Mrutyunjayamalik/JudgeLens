@@ -15,6 +15,8 @@ jobs:
       - run: node --test
       - run: node cli.js verify
       - run: node browser-check.js
+      - run: node build.js
+      - run: node browser-check.js --bundle
       - name: Check published suite
         run: |
           node cli.js check data/published.json > audit.md || { cat audit.md >> "$GITHUB_STEP_SUMMARY"; exit 1; }
@@ -24,5 +26,7 @@ jobs:
         with:
           name: judge-evidence
           path: |
+            JudgeLens.html
             audit.md
             data/benchmark.json
+

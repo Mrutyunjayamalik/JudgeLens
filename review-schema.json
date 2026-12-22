@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["analysis", "inputs"],
+  "properties": {
+    "analysis": { "type": "string" },
+    "inputs": { "type": "array", "items": { "type": "array", "items": { "type": "integer" } } }
+  }
+}
