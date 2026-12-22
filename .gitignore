@@ -1,0 +1,8 @@
+.browser/
+*.zip
+*.webm
+*.avi
+*.mp4
+*.png
+tmp-*
+node_modules/

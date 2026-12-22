@@ -1,0 +1,2 @@
+# JudgeLens
+Keep browser and CLI on one deterministic engine. No third-party scripts, tracking or runtime installs. Do not run code from imported audit files. Only run reviewed local functions. Use generated fixtures, never private submissions. Run node --test, node cli.js verify and node browser-check.js before releasing. Record failures and limitations. Keep the bounded domain explicit in reports.
