@@ -77,3 +77,11 @@ The adapter requests structured suggestions in an ephemeral read-only session an
 
 See [evidence](EVIDENCE.md), [feedback protocol](docs/PILOT.md) and [the demo script](docs/make_demo.py).
 
+
+## Public edition
+
+Run node online-build.js to create public-site/dist. Serve only that directory with static hosting. Never publish the local runner or forward its port. The public build contains no native execution endpoint, local file browser, Codex login or credentials. It disables the original custom JavaScript worker. The browser evaluates known task checkers and a fixed demo. It does not evaluate user-supplied source.
+
+Run on Wandbox asks permission before sending source and standard input directly to an external compiler. Treat code and inputs as public. No login or permanent link is requested. Execution isolation, quotas, compiler availability and retention depend on Wandbox. This integration is not a security certification. For sensitive code, avoid that option. The local native runner still requires trusted programs.
+
+Run node browser-check.js --public after building. This tests the local demo and a simulated compiler response, without transmitting code. The public edition does not provide authenticated AI calls. The local edition supports Codex.

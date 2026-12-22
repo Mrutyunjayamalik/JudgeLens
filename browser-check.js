@@ -72,6 +72,19 @@ async function labCheck(){
 async function run(){
   await start()
   await size(1440,950)
+  if(process.argv.includes('--public')){
+    await send('Page.navigate',{url:pathToFileURL(path.resolve('public-site/dist/index.html')).href})
+    await sleep(500)
+    await evaluate("document.querySelector('#demo').click()")
+    assert.equal(await evaluate("document.querySelector('#score').textContent"),'2 / 5')
+    await evaluate("window.fetch=async()=>({ok:true,json:async()=>({status:'0',program_output:'3 1'})});cases=cases.slice(0,1);run(false)")
+    assert.equal(await evaluate('report[0].pass'),true)
+    await send('Page.navigate',{url:pathToFileURL(path.resolve('public-site/dist/audits.html')).href})
+    await sleep(500)
+    assert.equal(await evaluate('issues().length'),4)
+    console.log('PASS online demo, simulated remote response, offline audits')
+    return
+  }
   if(process.argv.includes('--lab'))return labCheck()
   await send('Page.navigate',{url:pathToFileURL(path.resolve(process.argv.includes('--bundle')?'JudgeLens.html':'index.html')).href})
   await sleep(350)
@@ -115,6 +128,7 @@ run().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
   if(proc.exitCode===null)proc.kill()
   clearTimeout(guard)
 })
+
 
 
 
