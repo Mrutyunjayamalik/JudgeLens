@@ -3,6 +3,9 @@ let cases=[],report=[]
 const task=()=>tasks[$('task').value]
 const el=(parent,kind,text,cls='')=>{const node=document.createElement(kind);node.className=cls;node.textContent=text;parent.append(node);return node}
 function clearResults(){
+ $('advisor').hidden=!task()
+ $('picks').replaceChildren()
+ $('how').textContent='Search for missing tests locally. After a run, suggestions learn from your results.'
  report=[];$('rows').replaceChildren();$('summary').textContent='Ready to check your solution.';$('score').textContent='— / '+cases.length;$('mode').textContent='Ready';$('export').disabled=true
 }
 function show(){
@@ -47,9 +50,18 @@ $('add').onclick=()=>{
  }catch(e){$('summary').textContent=e.message}
 }
 async function remote(input){
+ try{return await submit(input)}
+ catch(e){
+  if(e.name!=='TimeoutError'&&!/returned 50[234]/.test(e.message))throw e
+  $('summary').textContent='Compiler busy. Retrying once…'
+  await new Promise(r=>setTimeout(r,1800))
+  return submit(input)
+ }
+}
+async function submit(input){
  const lang=$('lang').value
  const compiler={cpp:'gcc-13.2.0',java:'openjdk-jdk-21+35',py:'cpython-3.12.16'}[lang]
- const r=await fetch('https://wandbox.org/api/compile.json',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({compiler,code:$('source').value,stdin:input+'\n',save:false,...(lang==='cpp'?{options:'c++17'}:{})})})
+ const r=await fetch('https://wandbox.org/api/compile.json',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(60000),headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({compiler,code:$('source').value,stdin:input+'\n',save:false,...(lang==='cpp'?{options:'c++17'}:{})})})
  if(!r.ok)throw Error('Compiler service returned '+r.status)
  const v=await r.json()
  if(String(v.status)!=='0'||v.signal)throw Error(String(v.compiler_error||v.program_error||v.signal||'Build or execution failed').slice(0,1200))
@@ -93,3 +105,5 @@ $('export').onclick=()=>{
  a.download='judgelens.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 reset()
+
+

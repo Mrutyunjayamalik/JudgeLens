@@ -34,7 +34,7 @@ async function evaluate(expression){
   return x.result.value
 }
 async function until(expr){
-  for(let i=0;i<600;i++){if(await evaluate(expr))return;await sleep(50)}
+  for(let i=0;i<14500;i++){if(await evaluate(expr))return;await sleep(50)}
   throw Error('Timed out: '+expr+' '+await evaluate('document.body.innerText.slice(-400)'))
 }
 async function click(id){
@@ -75,6 +75,10 @@ async function run(){
   if(process.argv.includes('--public')){
     await send('Page.navigate',{url:pathToFileURL(path.resolve('public-site/dist/index.html')).href})
     await sleep(500)
+    await evaluate("document.querySelector('#suggest').click()")
+    assert.equal(await evaluate("document.querySelectorAll('#picks button').length"),3)
+    await evaluate("document.querySelector('#picks button').click()")
+    assert.equal(await evaluate('cases.length'),6)
     await evaluate("document.querySelector('#demo').click()")
     assert.equal(await evaluate("document.querySelector('#score').textContent"),'2 / 5')
     await evaluate("window.fetch=async()=>({ok:true,json:async()=>({status:'0',program_output:'3 1'})});cases=cases.slice(0,1);run(false)")
@@ -83,6 +87,24 @@ async function run(){
     await sleep(500)
     assert.equal(await evaluate('issues().length'),4)
     console.log('PASS online demo, simulated remote response, offline audits')
+    return
+  }
+  if(process.argv.includes('--live')){
+    await send('Page.navigate',{url:'https://judgelens-contest-lab.happynylon65.chatgpt.site/'})
+    await sleep(2200)
+    console.log(await evaluate('document.body?.innerText.slice(0,160)'))
+    await until("document.querySelector('#suggest')!==null")
+    await evaluate("document.querySelector('#suggest').click()")
+    assert.equal(await evaluate("document.querySelectorAll('#picks button').length"),3)
+    console.log('PASS public AI suggestions',await evaluate('typeof LanguageModel'))
+    for(const [task,file] of [['pair','Pair.cpp'],['roads','Roads.java'],['pal','pal.py']].filter(([task])=>!process.env.LIVE_TASK||process.env.LIVE_TASK===task)){
+      await evaluate("document.querySelector('#task').value='"+task+"';reset();document.querySelector('#program').value='"+file+"';loadSample();document.querySelector('#suggest').click();document.querySelector('#picks button').click();document.querySelector('#run').click();document.querySelector('#send').click()")
+      await until("!document.querySelector('main').inert")
+      console.log(file,await evaluate("[document.querySelector('#summary').textContent,document.querySelector('#score').textContent,report.map(x=>x.output)]"))
+      await evaluate("document.querySelector('#suggest').click()")
+      console.log(await evaluate("document.querySelector('#how').textContent"))
+      if(!await evaluate("report.length===cases.length&&report.every(x=>x.pass)"))process.exitCode=1
+    }
     return
   }
   if(process.argv.includes('--lab'))return labCheck()
@@ -121,13 +143,16 @@ async function run(){
   }
   console.log('PASS · file launch, repair, edits, JS worker, rollback, catalog, benchmark and mobile width')
 }
-const guard=setTimeout(()=>{proc.kill();process.exit(1)},45000)
+const guard=setTimeout(()=>{proc.kill();process.exit(1)},900000)
 run().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
   if(lab)lab.kill()
   if(ws?.readyState===1){ws.send(JSON.stringify({id:++seq,method:'Browser.close'}));await sleep(300);ws.close()}
   if(proc.exitCode===null)proc.kill()
   clearTimeout(guard)
 })
+
+
+
 
 
 

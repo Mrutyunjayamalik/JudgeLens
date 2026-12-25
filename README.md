@@ -1,5 +1,9 @@
 # JudgeLens
 
+[Launch Contest Lab](https://judgelens-contest-lab.happynylon65.chatgpt.site/) · [Try the audit demo](https://judgelens-contest-lab.happynylon65.chatgpt.site/audits.html) · [Codex evidence](EVIDENCE.md) · [Judge walkthrough](SUBMISSION.md)
+
+**Start here** · Click **Array audits** on the live site, inspect **Valid tie rejected**, then choose **Preview repair** and **Apply & rerun**. No installation required.
+
 ## Contest lab · C++17, Java, Python and live Codex
 
 Extract the complete release and start **Start-JudgeLens.cmd** on Windows with Node.js 24. On other systems run **node build.js** followed by **node arena/server.js** and open http://127.0.0.1:4179/. See [Contest lab setup and examples](docs/CONTEST.md) for compilers, custom problems, four public contest formats and AI-generated edge cases. Run only trusted local programs. The standalone HTML covers the array workbench only.
@@ -85,3 +89,14 @@ Run node online-build.js to create public-site/dist. Serve only that directory w
 Run on Wandbox asks permission before sending source and standard input directly to an external compiler. Treat code and inputs as public. No login or permanent link is requested. Execution isolation, quotas, compiler availability and retention depend on Wandbox. This integration is not a security certification. For sensitive code, avoid that option. The local native runner still requires trusted programs.
 
 Run node browser-check.js --public after building. This tests the local demo and a simulated compiler response, without transmitting code. The public edition does not provide authenticated AI calls. The local edition supports Codex.
+
+### Public test assistant
+
+Open [Contest lab](https://judgelens-contest-lab.happynylon65.chatgpt.site/) and choose **Find edge cases** on any of the four built-in tasks. Pick a proposed input, add it, then run the suite. The assistant operates locally without an account. Confirming remote execution sends the program and selected inputs to Wandbox.
+
+The first pass searches problem-specific families for cases far from the current suite. After a remote run, it ranks proposals using a three-nearest-neighbor classifier trained on the latest pass/fail labels in the page. It rewards diversity and penalizes repeated fault families. This is a small heuristic model with no accuracy guarantee. Each proposed input passes through the problem validator. Custom tasks have no built-in oracle, so the assistant is disabled there.
+
+Browsers advertising the LanguageModel API can also offer an optional on-device generative review. The browser may need to download a model. Model output is checked and staged for manual addition. This is distinct from the local Codex CLI integration. No personal Codex session or paid provider key is exposed to visitors.
+
+To verify locally run node online-build.js then node browser-check.js --public. The separate node browser-check.js --live command runs the public samples and one proposed case per language on the production site, sending those public examples to Wandbox. It requires network access and is excluded from CI.
+

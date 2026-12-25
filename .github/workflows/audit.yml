@@ -17,6 +17,8 @@ jobs:
       - run: node browser-check.js
       - run: node build.js
       - run: node browser-check.js --bundle
+      - run: node online-build.js
+      - run: node browser-check.js --public
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -35,5 +37,6 @@ jobs:
             JudgeLens.html
             audit.md
             data/benchmark.json
+
 
 
