@@ -34,3 +34,7 @@ The user requested real programming tasks, three additional languages and workin
 Commit 0d33637 separated the public site from trusted native execution. The public page validates answers locally. It asks before sending code to Wandbox. The assistant searches domain-specific test families and ranks legal inputs using a three-nearest-neighbor model after a run. No account is needed for those features. The optional browser language model was unavailable in the test browser. Hosted Codex inference is not included. Source, tests and reports are linked from [the submission guide](SUBMISSION.md).
 
 During live testing a Java request timed out. I added a longer timeout and one retry for temporary service errors. The production test runner is available as node browser-check.js --live. It sends only the included examples and generated cases. Timing and availability depend on Wandbox.
+
+## Final live browser verification
+
+The deployed UI ran real programs through Wandbox. Each suite included one new input selected through Find edge cases. Sum of Two Values (Pair.cpp) passed 6/6, Road Construction (Roads.java) passed 5/5, and Palindrome Reorder (pal.py) passed 7/7. The page switched to verdict-based ranking after each run. These 18 checks are project fixtures, not official CSES submissions. [Download the two-page evidence pack](JudgeLens-Evidence.pdf).
